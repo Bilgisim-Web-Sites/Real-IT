@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+
+
+
+<html class="dark" lang="tr"><head>
+
+<meta charset="utf-8"/>
+
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+
+<title>SYSTEM_OS | SANAL GERÇEKLİK VE SİMÜLASYON</title>
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+
+<script id="tailwind-config">
+
+      tailwind.config = {
+
+        darkMode: "class",
+
+        theme: {
+
+          extend: {
+
+            colors: {
+
+              "on-secondary": "#303031",
+
+              "inverse-surface": "#e5e2e1",
+
+              "on-primary-fixed": "#001945",
+
+              "tertiary-fixed": "#e2e2e4",
+
+              "surface-container-highest": "#353535",
+
+              "tertiary": "#c6c6c8",
+
+              "on-surface-variant": "#c3c6d3",
+
+              "secondary": "#c7c6c6",
+
+              "error-container": "#93000a",
+
+              "primary-fixed-dim": "#b0c6ff",
+
+              "on-tertiary-fixed": "#1a1c1d",
+
+              "on-background": "#e5e2e1",
+
+              "inverse-primary": "#305bb0",
+
+              "on-tertiary": "#2f3132",
+
+              "on-surface": "#e5e2e1",
+
+              "tertiary-container": "#424446",
+
+              "outline": "#8d909d",
+
+              "surface-bright": "#393939",
+
+              "secondary-fixed": "#e4e2e2",
+
+              "surface-variant": "#353535",
+
+              "secondary-container": "#464747",
+
+              "on-primary": "#002d6f",
+
+              "background": "#131313",
+
+              "on-error": "#690005",
+
+              "primary-fixed": "#d9e2ff",
+
+              "primary-container": "#053f93",
+
+              "surface-tint": "#b0c6ff",
+
+              "tertiary-fixed-dim": "#c6c6c8",
+
+              "inverse-on-surface": "#313030",
+
+              "on-primary-container": "#8eafff",
+
+              "surface-container-low": "#1b1b1b",
+
+              "secondary-fixed-dim": "#c7c6c6",
+
+              "on-secondary-fixed": "#1b1c1c",
+
+              "surface-dim": "#131313",
+
+              "error": "#ffb4ab",
+
+              "on-error-container": "#ffdad6",
+
+              "on-secondary-container": "#b6b5b5",
+
+              "surface": "#131313",
+
+              "on-secondary-fixed-variant": "#464747",
+
+              "primary": "#b0c6ff",
+
+              "on-tertiary-container": "#b0b1b3",
+
+              "outline-variant": "#434652",
+
+              "surface-container-high": "#2a2a2a",
+
+              "surface-container": "#20201f",
+
+              "surface-container-lowest": "#0e0e0e",
+
+              "on-primary-fixed-variant": "#0d4296",
+
+              "on-tertiary-fixed-variant": "#454749"
+
+            },
+
+            fontFamily: {
+
+              "headline": ["Space Grotesk"],
+
+              "body": ["Inter"],
+
+              "label": ["Inter"]
+
+            },
+
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+
+          },
+
+        },
+
+      }
+
+    </script>
+
+<style>
+
+      .material-symbols-outlined {
+
+        font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+
+      }
+
+      .glass-panel {
+
+        background: rgba(53, 53, 53, 0.6);
+
+        backdrop-filter: blur(20px);
+
+      }
+
+      .glow-primary {
+
+        box-shadow: 0 0 15px rgba(176, 198, 255, 0.3);
+
+      }
+
+      .hero-gradient {
+
+        background: radial-gradient(circle at 50% 50%, #053f93 0%, #131313 70%);
+
+      }
+
+      @keyframes scan {
+
+          0% { top: 0; opacity: 0; }
+
+          5% { opacity: 1; }
+
+          95% { opacity: 1; }
+
+          100% { top: 100%; opacity: 0; }
+
+      }
+
+      /* Comprehensive Spline watermark removal */
+
+      spline-viewer::part(watermark) {
+
+          display: none !important;
+
+          visibility: hidden !important;
+
+          opacity: 0 !important;
+
+          pointer-events: none !important;
+
+          width: 0 !important;
+
+          height: 0 !important;
+
+      }
+
+      #shadow-root #container #logo {
+
+          display: none !important;
+
+      }
+
+    </style>
+
+</head>
+
+<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary">
+
+<!-- TopNavBar Shell -->
+
+<nav class="fixed top-0 w-full z-50 bg-surface-variant/60 backdrop-blur-xl shadow-[0px_20px_40px_rgba(0,0,0,0.4)]">
+
+<div class="flex justify-between items-center px-12 py-4 max-w-[1920px] mx-auto">
+
+<div class="text-xl font-bold tracking-tighter text-[#b0c6ff] font-headline">SYSTEM_OS</div>
+
+<div class="hidden md:flex items-center gap-10">
+
+<a class="font-['Space_Grotesk'] uppercase tracking-[0.1em] text-[0.6875rem] text-[#c3c6d3] hover:text-[#b0c6ff] transition-colors" href="javascript:void(0)">SOLUTIONS</a>
+
+<a class="font-['Space_Grotesk'] uppercase tracking-[0.1em] text-[0.6875rem] text-[#b0c6ff] border-b-2 border-[#b0c6ff] pb-1" href="javascript:void(0)">SIMULATION</a>
+
+<a class="font-['Space_Grotesk'] uppercase tracking-[0.1em] text-[0.6875rem] text-[#c3c6d3] hover:text-[#b0c6ff] transition-colors" href="javascript:void(0)">HARDWARE</a>
+
+<a class="font-['Space_Grotesk'] uppercase tracking-[0.1em] text-[0.6875rem] text-[#c3c6d3] hover:text-[#b0c6ff] transition-colors" href="javascript:void(0)">ABOUT</a>
+
+</div>
+
+<div class="flex items-center gap-6">
+
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-colors" data-icon="language">language</span>
+
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-colors" data-icon="settings">settings</span>
+
+<button class="bg-gradient-to-br from-primary to-primary-container text-on-primary px-6 py-2 rounded-sm font-['Space_Grotesk'] uppercase tracking-widest text-[0.6875rem] font-bold hover:brightness-110 active:scale-95 transition-all">
+
+                    GET_STARTED
+
+                </button>
+
+</div>
+
+</div>
+
+</nav>
+
+<!-- Hero Section -->
+
+<main class="relative min-h-screen pt-24 overflow-hidden hero-gradient">
+
+<div class="max-w-[1920px] mx-auto px-12 grid grid-cols-1 lg:grid-cols-2 items-center gap-12 min-h-[calc(100vh-6rem)]">
+
+<!-- Hero Content -->
+
+<div class="z-10 order-2 lg:order-1">
+
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container-high rounded-full mb-6 border border-outline-variant/15">
+
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+
+<span class="font-['Inter'] text-[0.6875rem] uppercase tracking-[0.2em] text-on-surface-variant">System: Active</span>
+
+</div>
+
+<h1 class="font-headline font-extrabold text-[4.5rem] leading-[0.9] tracking-tighter text-white mb-4">
+
+                    SANAL <br/> <span class="text-primary">GERÇEKLİK</span>
+
+</h1>
+
+<p class="font-headline text-2xl font-light text-on-surface-variant mb-8 tracking-tight">
+
+                    GELECEĞİN SİMÜLASYONU
+
+                </p>
+
+<p class="max-w-md text-on-surface-variant text-lg leading-relaxed mb-10 font-light">
+
+                    Savunma, Sanayi ve Eğitim süreçlerinde teknolojik mükemmellik. Gerçeklik sınırlarını yeniden tanımlayın.
+
+                </p>
+
+<div class="flex items-center gap-6">
+
+<button class="group relative bg-gradient-to-br from-primary to-primary-container text-on-primary px-10 py-4 rounded-sm font-headline font-bold uppercase tracking-widest text-xs glow-primary hover:brightness-110 transition-all active:scale-95">
+
+                        PROJELERİ KEŞFEDİN
+
+                    </button>
+
+<button class="px-8 py-4 border border-outline-variant/20 hover:border-primary/40 text-on-surface font-headline font-bold uppercase tracking-widest text-xs transition-all">
+
+                        DEMO İZLE
+
+                    </button>
+
+</div>
+
+</div>
+
+<!-- Spline Viewer Container -->
+
+<div class="relative w-full h-[600px] lg:h-[800px] order-1 lg:order-2 flex items-center justify-center">
+
+<div class="absolute inset-0 bg-primary/10 blur-[120px] rounded-full"></div>
+
+<div class="glass-panel w-full h-full rounded-xl border border-outline-variant/20 overflow-hidden shadow-2xl relative">
+
+<script src="https://unpkg.com/@splinetool/viewer@1.9.28/build/spline-viewer.js" type="module"></script>
+
+<spline-viewer url="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"></spline-viewer>
+
+<!-- HUD Overlay elements -->
+
+<div class="absolute bottom-6 left-6 flex flex-col gap-2">
+
+<div class="text-[0.6rem] font-mono text-primary/60 uppercase tracking-widest">Reality_Engine v4.02</div>
+
+<div class="w-32 h-1 bg-outline-variant/30 overflow-hidden">
+
+<div class="h-full bg-primary w-2/3"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</main>
+
+<!-- Solutions Bento Grid -->
+
+<section class="py-32 bg-surface-container-lowest">
+
+<div class="max-w-[1920px] mx-auto px-12">
+
+<div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+
+<div class="max-w-2xl">
+
+<span class="text-primary font-headline uppercase tracking-[0.3em] text-xs font-bold block mb-4">Uzmanlık Alanlarımız</span>
+
+<h2 class="text-5xl font-headline font-bold text-white tracking-tight">ENDÜSTRİYEL VE SAVUNMA ÇÖZÜMLERİ</h2>
+
+</div>
+
+<div class="text-on-surface-variant max-w-sm text-right font-light leading-relaxed">
+
+                    Operasyonel verimliliği artırmak için tasarlanmış, yüksek hassasiyetli simülasyon ekosistemleri.
+
+                </div>
+
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+<!-- Defense Solution -->
+
+<div class="group relative bg-surface-container-low p-10 rounded-lg overflow-hidden border border-outline-variant/5 hover:bg-surface-container-high transition-all duration-500">
+
+<div class="absolute top-0 right-0 p-4">
+
+<span class="material-symbols-outlined text-4xl text-primary/20 group-hover:text-primary transition-colors" data-icon="shield">shield</span>
+
+</div>
+
+<div class="relative z-10">
+
+<h3 class="text-2xl font-headline font-bold text-white mb-4">Savunma Teknolojileri</h3>
+
+<p class="text-on-surface-variant text-sm leading-relaxed mb-8">Muharebe simülasyonları, taktik eğitim sistemleri ve balistik analiz platformları ile stratejik üstünlük sağlayın.</p>
+
+<div class="w-full aspect-video bg-surface-variant rounded-sm mb-6 overflow-hidden">
+
+<img alt="Futuristic tactical military control center" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6b3qXPDE5zQ88SqLAUWkCfgqrM-4pizdyeelyMM_DEOlW_CvGmjs0uZQv5sq5w3SB8-Ph9WzvW7R9NmrCnQd75KqRXzBLCjhO0NFjEMC7spC8ove9qwfGVkTg56l28Kh4r9dJp6jbcXdO3_R6ciQHtqlxum5uYGvnDY1Lcaiod3nXb6nyc04w3FxEoLhVnQ_HUHnAuB0UNVkgc9ewgng03j_ibu12hf9QtqgZJzg2hfK381HZkI-jstsKSSp2IZcaseRwhNG8rmK1"/>
+
+</div>
+
+<a class="inline-flex items-center gap-2 text-primary text-xs font-bold uppercase tracking-widest" href="javascript:void(0)">Detayları İncele <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span></a>
+
+</div>
+
+</div>
+
+<!-- Industrial Solution -->
+
+<div class="group relative bg-surface-container-low p-10 rounded-lg overflow-hidden border border-outline-variant/5 hover:bg-surface-container-high transition-all duration-500">
+
+<div class="absolute top-0 right-0 p-4">
+
+<span class="material-symbols-outlined text-4xl text-primary/20 group-hover:text-primary transition-colors" data-icon="precision_manufacturing">precision_manufacturing</span>
+
+</div>
+
+<div class="relative z-10">
+
+<h3 class="text-2xl font-headline font-bold text-white mb-4">Endüstri 4.0 &amp; Üretim</h3>
+
+<p class="text-on-surface-variant text-sm leading-relaxed mb-8">Fabrika otomasyonu simülasyonları ve iş güvenliği VR eğitimleri ile üretim hatalarını minimize edin.</p>
+
+<div class="w-full aspect-video bg-surface-variant rounded-sm mb-6 overflow-hidden">
+
+<img alt="Industrial robotic arm working in a modern smart factory" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmNZm4C5Gky7N6J5ADbZWust5bmHGOHhRZQNM0bTtZtLM_R3FrT_otlePYoua4NQYXih74v9isl_teMKZSz7TcyjVy5Z_GPMoqMvozWpdopdCHG860JCqNuhIn83qbSEBuPjm8bW3AxnV30QpceXXIYuF7i9poXp3HjqxgAJru3HHaW4rAdEQkt-dofQHpO3BlX8Hl_uGG8lbdLPbsntwf33XD1RLljIdJG-IEw_cT_Frs6wNFvWFbDuBiYWYIKSmJ5HZ0DwQSrUZD"/>
+
+</div>
+
+<a class="inline-flex items-center gap-2 text-primary text-xs font-bold uppercase tracking-widest" href="javascript:void(0)">Detayları İncele <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span></a>
+
+</div>
+
+</div>
+
+<!-- Digital Twin -->
+
+<div class="group relative bg-surface-container-low p-10 rounded-lg overflow-hidden border border-outline-variant/5 hover:bg-surface-container-high transition-all duration-500">
+
+<div class="absolute top-0 right-0 p-4">
+
+<span class="material-symbols-outlined text-4xl text-primary/20 group-hover:text-primary transition-colors" data-icon="hub">hub</span>
+
+</div>
+
+<div class="relative z-10">
+
+<h3 class="text-2xl font-headline font-bold text-white mb-4">Dijital İkiz (Digital Twin)</h3>
+
+<p class="text-on-surface-variant text-sm leading-relaxed mb-8">Fiziksel varlıkların gerçek zamanlı dijital kopyalarını oluşturarak kestirimci bakım ve derin analizler yapın.</p>
+
+<div class="w-full aspect-video bg-surface-variant rounded-sm mb-6 overflow-hidden">
+
+<img alt="Digital representation of complex geometry" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeWaGlz4Z-oQUe9AdwfdWppex_s2XlaTnPgWg6QRuM_bHi_YXumXw4xyrE_GR-0BYJses4q_bKUBiw9jF3b_Jc7AxRRIQp8o_P-DmtSsXIgffIAj_ESUKYrdnJZgPwSp6lv_FgpDvLkIrBH3aa0rqBLLjE5dLdkTZaUW8GNbSIsQhe5s2KdNOOikFHhjaosoh-UuOZkttZxo-QKazYWTTbGm369vf9-GiUOx8gD-Q6k8VdH1YsxnZmav8DWyQc5gdNlu4c6jVCjQhD"/>
+
+</div>
+
+<a class="inline-flex items-center gap-2 text-primary text-xs font-bold uppercase tracking-widest" href="javascript:void(0)">Detayları İncele <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span></a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Analytics / Tech Section -->
+
+<section class="py-32 relative overflow-hidden">
+
+<div class="max-w-[1920px] mx-auto px-12 grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+
+<div class="relative">
+
+<div class="absolute -top-10 -left-10 w-40 h-40 bg-primary/20 blur-[100px]"></div>
+
+<h3 class="text-primary font-headline uppercase tracking-[0.3em] text-xs font-bold mb-6">Yapay Zeka Destekli Analiz</h3>
+
+<h2 class="text-5xl font-headline font-extrabold text-white mb-10 leading-tight">VERİDEN GERÇEKLİĞE <br/> DERİN ENTEGRASYON</h2>
+
+<div class="space-y-12">
+
+<div class="flex gap-6">
+
+<div class="w-12 h-12 flex-shrink-0 bg-surface-container-highest flex items-center justify-center rounded-sm">
+
+<span class="material-symbols-outlined text-primary" data-icon="psychology">psychology</span>
+
+</div>
+
+<div>
+
+<h4 class="text-lg font-headline font-bold text-white mb-2 uppercase tracking-wider">Derin Öğrenme Algoritmaları</h4>
+
+<p class="text-on-surface-variant font-light">Simülasyon verilerini işleyen AI katmanlarımız, kullanıcı davranışlarını analiz ederek eğitim süreçlerini kişiselleştirir.</p>
+
+</div>
+
+</div>
+
+<div class="flex gap-6">
+
+<div class="w-12 h-12 flex-shrink-0 bg-surface-container-highest flex items-center justify-center rounded-sm">
+
+<span class="material-symbols-outlined text-primary" data-icon="analytics">analytics</span>
+
+</div>
+
+<div>
+
+<h4 class="text-lg font-headline font-bold text-white mb-2 uppercase tracking-wider">Gerçek Zamanlı Telemetri</h4>
+
+<p class="text-on-surface-variant font-light">Sistem içindeki her hareket, her milisaniye kaydedilir ve anlık performans metriklerine dönüştürülür.</p>
+
+</div>
+
+</div>
+
+<div class="flex gap-6">
+
+<div class="w-12 h-12 flex-shrink-0 bg-surface-container-highest flex items-center justify-center rounded-sm">
+
+<span class="material-symbols-outlined text-primary" data-icon="settings_input_component">settings_input_component</span>
+
+</div>
+
+<div>
+
+<h4 class="text-lg font-headline font-bold text-white mb-2 uppercase tracking-wider">Hassas Donanım Uyumu</h4>
+
+<p class="text-on-surface-variant font-light">Endüstriyel haptik eldivenler, VR başlıkları ve hareket platformları ile tam senkronize çalışma.</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="relative flex justify-center">
+
+<!-- Abstract Data Visualization UI -->
+
+<div class="glass-panel border border-outline-variant/20 p-8 rounded-xl w-full max-w-lg aspect-square flex flex-col justify-between">
+
+<div class="flex justify-between items-start">
+
+<div>
+
+<div class="text-[0.6rem] text-primary uppercase font-bold tracking-[0.2em] mb-1">DATA_FLOW_STREAM</div>
+
+<div class="text-2xl font-headline font-bold text-white">98.4% ACCURACY</div>
+
+</div>
+
+<div class="flex gap-1">
+
+<div class="w-1 h-4 bg-primary"></div>
+
+<div class="w-1 h-6 bg-primary"></div>
+
+<div class="w-1 h-3 bg-primary"></div>
+
+<div class="w-1 h-5 bg-primary"></div>
+
+</div>
+
+</div>
+
+<div class="flex-grow flex items-center justify-center py-12">
+
+<div class="relative w-48 h-48">
+
+<div class="absolute inset-0 border-2 border-primary/20 rounded-full animate-ping"></div>
+
+<div class="absolute inset-4 border border-primary/40 rounded-full"></div>
+
+<div class="absolute inset-0 flex items-center justify-center">
+
+<span class="material-symbols-outlined text-6xl text-primary" data-icon="biotech" data-weight="fill">biotech</span>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="grid grid-cols-2 gap-4">
+
+<div class="bg-surface-container-high/40 p-4 rounded-sm border border-outline-variant/10">
+
+<div class="text-[0.5rem] uppercase text-on-surface-variant tracking-widest mb-1">Latency</div>
+
+<div class="text-lg font-headline text-white font-bold">1.2 MS</div>
+
+</div>
+
+<div class="bg-surface-container-high/40 p-4 rounded-sm border border-outline-variant/10">
+
+<div class="text-[0.5rem] uppercase text-on-surface-variant tracking-widest mb-1">Process</div>
+
+<div class="text-lg font-headline text-white font-bold">STABLE</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- System Scan Line Decoration -->
+
+<div class="absolute top-0 left-0 w-full h-[2px] bg-primary/40 blur-[2px] shadow-[0_0_10px_#b0c6ff] pointer-events-none" style="animation: scan 4s linear infinite;"></div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Footer -->
+
+<footer class="bg-[#0e0e0e] w-full border-t border-[#434652]/15">
+
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8 px-12 py-16 max-w-[1920px] mx-auto font-['Inter'] text-[0.875rem] text-[#c3c6d3]">
+
+<div class="col-span-1 md:col-span-1">
+
+<div class="text-lg font-black text-[#b0c6ff] tracking-widest mb-6">SYSTEM_OS</div>
+
+<p class="text-on-surface-variant font-light mb-8 max-w-xs">İleri teknoloji simülasyon ve sanal gerçeklik çözümleri ile geleceği bugün inşa ediyoruz.</p>
+
+<div class="flex gap-4">
+
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-colors" data-icon="share">share</span>
+
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-colors" data-icon="public">public</span>
+
+</div>
+
+</div>
+
+<div>
+
+<h4 class="text-white font-headline font-bold uppercase tracking-widest text-xs mb-6">PROJELER</h4>
+
+<ul class="space-y-4">
+
+<li><a class="text-[#c3c6d3] hover:text-white transition-colors duration-200" href="javascript:void(0)">DEFENSE_PROTOCOL</a></li>
+
+<li><a class="text-[#c3c6d3] hover:text-white transition-colors duration-200" href="javascript:void(0)">INDUSTRIAL_OS</a></li>
+
+<li><a class="text-[#c3c6d3] hover:text-white transition-colors duration-200" href="javascript:void(0)">EDUCATIONAL_HUB</a></li>
+
+</ul>
+
+</div>
+
+<div>
+
+<h4 class="text-white font-headline font-bold uppercase tracking-widest text-xs mb-6">KURUMSAL</h4>
+
+<ul class="space-y-4">
+
+<li><a class="text-[#c3c6d3] hover:text-white transition-colors duration-200" href="javascript:void(0)">HAKKIMIZDA</a></li>
+
+<li><a class="text-[#c3c6d3] hover:text-white transition-colors duration-200" href="javascript:void(0)">PRIVACY</a></li>
+
+<li><a class="text-[#c3c6d3] hover:text-white transition-colors duration-200" href="javascript:void(0)">SYSTEM_STATUS</a></li>
+
+</ul>
+
+</div>
+
+<div>
+
+<h4 class="text-white font-headline font-bold uppercase tracking-widest text-xs mb-6">BÜLTEN</h4>
+
+<p class="text-on-surface-variant mb-4">Teknolojik gelişmelerden haberdar olun.</p>
+
+<div class="flex">
+
+<input class="bg-surface-container-high border-none text-xs tracking-widest px-4 py-2 w-full focus:ring-1 focus:ring-primary" placeholder="EMAIL_ADDRESS" type="email"/>
+
+<button class="bg-primary text-on-primary px-4 py-2"><span class="material-symbols-outlined text-sm" data-icon="send">send</span></button>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="px-12 py-8 border-t border-outline-variant/10 text-center text-[0.6875rem] uppercase tracking-widest text-on-surface-variant/40">
+
+            © 2024 SYSTEM_OS KINETIC LABS. ALL RIGHTS RESERVED.
+
+        </div>
+
+</footer>
+
+</body></html>
